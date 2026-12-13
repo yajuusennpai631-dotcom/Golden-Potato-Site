@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17140f">
+  <meta name="description" content="ゴールデンポティート教会 — 黄金のポティートにまつわる物語を伝える、架空の教会の公式サイトです。">
+  <title>ゴールデンポティート教会 | The Golden Potato Church</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #17140f;
+      --ink-soft: #211c13;
+      --gold: #c9a44c;
+      --gold-light: #e8cf8c;
+      --paper: #f2ead9;
+      --paper-deep: #e6dac0;
+      --text: #f4ecd9;
+      --muted: #b9ad91;
+      --line-dark: rgba(201,164,76,.34);
+      --line-light: rgba(70,54,27,.2);
+      --serif: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", Georgia, serif;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: var(--sans);
+      background: var(--ink);
+      color: var(--text);
+      scroll-behavior: smooth;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 5px; }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+    .eyebrow { color: var(--gold); font-size: .68rem; letter-spacing: .22em; text-transform: uppercase; }
+    .site-header { position: relative; z-index: 2; border-bottom: 1px solid var(--line-dark); background: rgba(23,20,15,.96); }
+    .header-inner { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand-mark { width: 42px; height: 42px; flex: 0 0 42px; display: grid; place-items: center; border: 1px solid var(--gold); color: var(--gold-light); transform: rotate(45deg); }
+    .brand-mark span { transform: rotate(-45deg); font-family: var(--serif); font-size: 1.5rem; }
+    .brand-name { display: block; color: var(--gold-light); font-family: var(--serif); font-size: .95rem; letter-spacing: .08em; }
+    .brand-sub { display: block; margin-top: 4px; color: var(--muted); font-size: .58rem; letter-spacing: .17em; }
+    .nav { display: flex; align-items: center; gap: clamp(14px, 2.5vw, 32px); color: #d7c9a8; font-size: .76rem; letter-spacing: .04em; }
+    .nav a { transition: color .2s ease; }
+    .nav a:hover { color: var(--gold-light); }
+    .nav-cta { border: 1px solid var(--gold); padding: 10px 15px; color: var(--gold-light); }
+    .hero { position: relative; overflow: hidden; min-height: 620px; display: grid; align-items: center; border-bottom: 1px solid var(--line-dark); }
+    .hero::before, .hero::after { content: ""; position: absolute; pointer-events: none; border: 1px solid rgba(201,164,76,.2); transform: rotate(45deg); }
+    .hero::before { width: 460px; height: 460px; right: -130px; top: 40px; }
+    .hero::after { width: 320px; height: 320px; right: -60px; top: 110px; }
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 56px; padding-block: 86px; }
+    .hero h1 { max-width: 650px; margin: 22px 0 18px; font-family: var(--serif); font-size: clamp(2.5rem, 6vw, 5.2rem); font-weight: 500; line-height: 1.42; letter-spacing: .07em; }
+    .hero h1 em { color: var(--gold-light); font-style: normal; }
+    .hero-copy { max-width: 510px; color: #c9bea4; font-family: var(--serif); line-height: 2.2; font-size: .98rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .button { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; padding: 0 20px; border: 1px solid var(--gold); color: var(--gold-light); font-size: .78rem; letter-spacing: .08em; transition: background .2s ease, color .2s ease; }
+    .button.primary { background: var(--gold); color: var(--ink); }
+    .button:hover { background: var(--gold-light); border-color: var(--gold-light); color: var(--ink); }
+    .emblem-stage { min-height: 360px; display: grid; place-items: center; position: relative; }
+    .emblem-ring { width: min(340px, 78vw); aspect-ratio: 1; border: 1px solid rgba(201,164,76,.7); border-radius: 50%; display: grid; place-items: center; position: relative; box-shadow: 0 0 0 16px rgba(201,164,76,.035), 0 0 0 42px rgba(201,164,76,.025); }
+    .emblem-ring::before, .emblem-ring::after { content: ""; position: absolute; inset: 24px; border: 1px solid rgba(201,164,76,.35); transform: rotate(45deg); }
+    .emblem-ring::after { inset: 52px; transform: rotate(0deg); }
+    .potato { width: 128px; height: 164px; position: relative; display: grid; place-items: center; border: 2px solid var(--gold-light); border-radius: 48% 52% 44% 56% / 54% 45% 55% 46%; background: radial-gradient(ellipse at 34% 28%, #f4df9f 0, #d5b35f 36%, #9c742e 100%); box-shadow: 0 0 55px rgba(201,164,76,.22), inset -12px -12px 20px rgba(72,45,10,.25); transform: rotate(-8deg); }
+    .potato::before { content: "✦"; color: #6d4d19; font-size: 2.6rem; text-shadow: 0 1px 0 rgba(255,255,255,.3); }
+    .potato::after { content: ""; position: absolute; width: 9px; height: 5px; top: 34px; left: 30px; border-radius: 50%; background: rgba(104,74,27,.45); box-shadow: 45px 26px 0 rgba(104,74,27,.35), 18px 88px 0 rgba(104,74,27,.3), 66px 105px 0 rgba(104,74,27,.28); }
+    .emblem-caption { position: absolute; bottom: 10px; color: var(--gold); font-size: .62rem; letter-spacing: .28em; }
+    .section { padding: 100px 0; }
+    .section-paper { background: var(--paper); color: #302719; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 28px; margin-bottom: 44px; }
+    .section-head h2 { margin: 10px 0 0; font-family: var(--serif); font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 500; letter-spacing: .08em; }
+    .section-head p { max-width: 390px; margin: 0; color: #76684d; font-family: var(--serif); font-size: .9rem; line-height: 2; }
+    .paper-eyebrow { color: #96722f; }
+    .intro-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 70px; align-items: start; }
+    .intro-number { color: #b18b42; font-family: Georgia, serif; font-size: 5rem; line-height: 1; }
+    .intro-title { margin: 12px 0; font-family: var(--serif); font-size: 1.55rem; font-weight: 500; line-height: 1.8; }
+    .intro-text { color: #6c604a; line-height: 2.15; font-size: .9rem; }
+    .principles { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line-light); border-bottom: 1px solid var(--line-light); }
+    .principle { padding: 30px 26px 34px 0; }
+    .principle + .principle { border-left: 1px solid var(--line-light); padding-left: 26px; }
+    .principle-no { color: #a17a35; font-family: Georgia, serif; font-size: .8rem; letter-spacing: .12em; }
+    .principle h3 { margin: 15px 0 10px; font-family: var(--serif); font-size: 1.2rem; font-weight: 500; }
+    .principle p { margin: 0; color: #75684f; font-size: .82rem; line-height: 1.9; }
+    .history { display: grid; grid-template-columns: .75fr 1.25fr; gap: 70px; }
+    .history-aside { border-left: 1px solid var(--gold); padding-left: 24px; }
+    .history-aside strong { display: block; color: var(--gold-light); font-family: Georgia, serif; font-size: 2.8rem; font-weight: 400; }
+    .history-aside span { color: var(--muted); font-size: .72rem; letter-spacing: .12em; }
+    .timeline { border-top: 1px solid var(--line-dark); }
+    .timeline-item { display: grid; grid-template-columns: 110px 1fr; gap: 24px; padding: 24px 0; border-bottom: 1px solid var(--line-dark); }
+    .timeline-year { color: var(--gold-light); font-family: Georgia, serif; font-size: 1.1rem; }
+    .timeline-item h3 { margin: 0 0 8px; font-family: var(--serif); font-size: 1.05rem; font-weight: 500; }
+    .timeline-item p { margin: 0; color: #bdb198; font-size: .82rem; line-height: 1.9; }
+    .symbol-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .symbol-card { min-height: 220px; padding: 30px; border: 1px solid var(--line-light); position: relative; overflow: hidden; }
+    .symbol-card::after { content: "✦"; position: absolute; right: 18px; bottom: -42px; color: rgba(156,116,46,.12); font-size: 10rem; }
+    .symbol-card h3 { margin: 0 0 12px; font-family: var(--serif); font-size: 1.3rem; font-weight: 500; }
+    .symbol-card p { max-width: 420px; margin: 0; color: #75684f; font-size: .84rem; line-height: 2; }
+    .quote { padding: 78px 24px; text-align: center; border-top: 1px solid var(--line-dark); border-bottom: 1px solid var(--line-dark); }
+    .quote blockquote { max-width: 780px; margin: 18px auto; color: #f1e4c5; font-family: var(--serif); font-size: clamp(1.4rem, 3vw, 2.25rem); line-height: 1.9; letter-spacing: .06em; }
+    .quote cite { color: var(--gold); font-size: .7rem; font-style: normal; letter-spacing: .18em; }
+    .site-footer { padding: 42px 0; background: #100e0a; border-top: 1px solid var(--line-dark); }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .footer-note { color: #94876c; font-size: .7rem; line-height: 1.8; }
+    .footer-links { display: flex; gap: 20px; color: #cbb987; font-size: .72rem; }
+    .fiction-label { display: inline-block; border: 1px solid rgba(201,164,76,.45); padding: 6px 10px; color: var(--gold-light); font-size: .62rem; letter-spacing: .12em; }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 36px, 560px); }
+      .header-inner { min-height: 72px; flex-wrap: wrap; padding-block: 14px; }
+      .nav { width: 100%; justify-content: space-between; gap: 10px; overflow-x: auto; padding-bottom: 3px; font-size: .68rem; }
+      .nav-cta { padding: 7px 10px; white-space: nowrap; }
+      .hero { min-height: 0; }
+      .hero-grid { grid-template-columns: 1fr; gap: 20px; padding-block: 70px 52px; }
+      .hero h1 { font-size: clamp(2.5rem, 12vw, 4rem); }
+      .emblem-stage { min-height: 300px; }
+      .emblem-ring { width: 260px; }
+      .potato { width: 100px; height: 130px; }
+      .section { padding: 72px 0; }
+      .section-head, .intro-grid, .history { display: block; }
+      .section-head p { margin-top: 20px; }
+      .intro-grid > div + div { margin-top: 28px; }
+      .principles { grid-template-columns: 1fr; }
+      .principle, .principle + .principle { padding: 24px 0; border-left: 0; }
+      .principle + .principle { border-top: 1px solid var(--line-light); }
+      .history-aside { margin-bottom: 34px; }
+      .timeline-item { grid-template-columns: 76px 1fr; gap: 14px; }
+      .symbol-grid { grid-template-columns: 1fr; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+      .footer-links { flex-wrap: wrap; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="ゴールデンポティート教会 トップ">
+        <span class="brand-mark" aria-hidden="true"><span>✦</span></span>
+        <span><span class="brand-name">ゴールデンポティート教会</span><span class="brand-sub">THE GOLDEN POTATO CHURCH</span></span>
+      </a>
+      <nav class="nav" aria-label="メインナビゲーション">
+        <a href="#about">教会について</a>
+        <a href="#teachings">理念</a>
+        <a href="#history">沿革</a>
+        <a href="#symbol">象徴</a>
+        <a class="nav-cta" href="#archive">物語を読む ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="fiction-label">FICTIONAL WORLD / 架空の教会</span>
+          <p class="eyebrow" style="margin-top:26px">THE GOLDEN POTATO CHURCH</p>
+          <h1>黄金の物語を、<br><em>未来へ。</em></h1>
+          <p class="hero-copy">小さな一粒に宿る、豊かさと希望の物語。ゴールデンポティート教会は、黄金のポティートにまつわる伝承を大切にする架空の共同体です。</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#about">教会について知る</a>
+            <a class="button" href="#history">伝承と沿革を見る</a>
+          </div>
+        </div>
+        <div class="emblem-stage" aria-label="黄金のポティートを表す紋章">
+          <div class="emblem-ring"><div class="potato"></div><span class="emblem-caption">A SYMBOL OF GOLDEN HOPE</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-paper" id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <div><span class="eyebrow paper-eyebrow">01 / ABOUT</span><h2>教会について</h2></div>
+          <p>黄金のポティートをめぐる伝承と、そこから生まれた物語を記録し、次の世代へと伝えていきます。</p>
+        </div>
+        <div class="intro-grid">
+          <div><div class="intro-number">✦</div><h3 class="intro-title">ひと粒の輝きから、<br>物語は始まる。</h3></div>
+          <div><p class="intro-text">ゴールデンポティート教会は、豊穣・希望・分かち合いを象徴する「黄金のポティート」を中心に据えた創作上の教会です。ここに記された歴史や理念、儀礼はすべて架空の世界設定であり、現実の宗教団体や信仰を示すものではありません。</p><p class="intro-text">このサイトは、その世界観を紹介するための公式サイト風アーカイブです。静かな余白と整った文字組みの中に、黄金の装飾と古い書物のような趣を織り交ぜています。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="teachings">
+      <div class="wrap">
+        <div class="section-head">
+          <div><span class="eyebrow">02 / PRINCIPLES</span><h2>三つの理念</h2></div>
+          <p>黄金のポティートに託された、教会の物語を形づくる三つの言葉。</p>
+        </div>
+        <div class="principles">
+          <article class="principle"><span class="principle-no">01 — ABUNDANCE</span><h3>豊かさ</h3><p>日々の小さな恵みに目を向け、ありふれたものの中に価値を見いだす。</p></article>
+          <article class="principle"><span class="principle-no">02 — HOPE</span><h3>希望</h3><p>暗い夜にも、明日へ続く小さな光があることを忘れない。</p></article>
+          <article class="principle"><span class="principle-no">03 — SHARING</span><h3>分かち合い</h3><p>知識や物語を独り占めせず、互いに伝え、共に育てていく。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="history" style="background:#211c13">
+      <div class="wrap history">
+        <aside class="history-aside"><span class="eyebrow">03 / CHRONICLE</span><strong>THE<br>ARCHIVE</strong><span>架空の年代記</span></aside>
+        <div>
+          <div class="section-head" style="margin-bottom:34px"><div><span class="eyebrow">A STORY IN TIME</span><h2>教会の沿革</h2></div></div>
+          <div class="timeline">
+            <article class="timeline-item"><div class="timeline-year">第一章</div><div><h3>黄金の伝承</h3><p>黄金色に輝くポティートの物語が、古い記録の断片として語り継がれる。</p></div></article>
+            <article class="timeline-item"><div class="timeline-year">第二章</div><div><h3>小さな共同体</h3><p>伝承を記録し、物語を共有する人々によって、教会の原型が形づくられる。</p></div></article>
+            <article class="timeline-item"><div class="timeline-year">第三章</div><div><h3>記録の公開</h3><p>散逸しつつあった文書や象徴を整理し、誰もが読めるアーカイブとして公開する。</p></div></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-paper" id="symbol">
+      <div class="wrap">
+        <div class="section-head">
+          <div><span class="eyebrow paper-eyebrow">04 / SYMBOL</span><h2>黄金の象徴</h2></div>
+          <p>紋章に込められた意味を、形と色から読み解きます。</p>
+        </div>
+        <div class="symbol-grid">
+          <article class="symbol-card"><span class="eyebrow paper-eyebrow">THE POTATO</span><h3>黄金のポティート</h3><p>大地の恵みと、何気ない日常に宿る価値を表す中心的な象徴。</p></article>
+          <article class="symbol-card"><span class="eyebrow paper-eyebrow">THE HALO</span><h3>光輪と幾何学</h3><p>円環は継承を、幾何学の輪郭は秩序と調和を表現する。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="quote" id="archive">
+      <span class="eyebrow">FROM THE FICTIONAL ARCHIVE</span>
+      <blockquote>「小さな輝きを見つける者は、<br>世界の豊かさを見つける。」</blockquote>
+      <cite>— 黄金のポティート教会・創作伝承</cite>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div><div class="brand-name">ゴールデンポティート教会</div><div class="footer-note">THE GOLDEN POTATO CHURCH<br>このウェブサイトおよび教会設定は架空の創作です。</div></div>
+      <div class="footer-links"><a href="#top">ページ上部へ ↑</a><a href="#about">教会について</a><a href="#symbol">象徴</a></div>
+    </div>
+  </footer>
+</body>
+</html>
